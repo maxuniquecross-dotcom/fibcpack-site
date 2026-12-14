@@ -10,6 +10,8 @@ import kk from './i18n/kk.mjs';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
 // ---- Client contacts (from Instagram @fibc_pack.kz) ----
+const SITE = 'https://fibc-pack.store/';
+
 const C = {
   wa: '77756248534',
   phoneTel: '+77756248534',
@@ -65,7 +67,10 @@ const sh = (s, extra = '') => `<header class="sh ${extra}" data-reveal>
   ${s.lead ? `<p class="sh__lead">${s.lead}</p>` : ''}
 </header>`;
 
-function page(t, { base, self, alt }) {
+function page(t, { base, self, alt, path }) {
+  const url = SITE + path;
+  const ruUrl = SITE;
+  const kkUrl = SITE + 'kz/';
   const img = (p) => `${base}assets/img/${p}`;
   const pimg = (p) => `${base}assets/img/products/${p}.svg`;
   const waBtn = (text, label, cls = 'btn btn--gold') =>
@@ -88,7 +93,8 @@ function page(t, { base, self, alt }) {
     name: 'FIBC PACK',
     description: t.meta.desc,
     telephone: C.phoneTel,
-    image: img('logo-512.png'),
+    url,
+    image: `${SITE}assets/img/logo-512.png`,
     address: { '@type': 'PostalAddress', addressLocality: t.lang === 'ru' ? 'Актобе' : 'Ақтөбе', addressCountry: 'KZ' },
     sameAs: [C.ig],
   };
@@ -101,14 +107,20 @@ function page(t, { base, self, alt }) {
 <title>${t.meta.title}</title>
 <meta name="description" content="${esc(t.meta.desc)}">
 <meta name="theme-color" content="#011D3F">
-<link rel="alternate" hreflang="ru" href="${t.lang === 'ru' ? self : alt}">
-<link rel="alternate" hreflang="kk" href="${t.lang === 'kk' ? self : alt}">
+<link rel="canonical" href="${url}">
+<link rel="alternate" hreflang="ru" href="${ruUrl}">
+<link rel="alternate" hreflang="kk" href="${kkUrl}">
+<link rel="alternate" hreflang="x-default" href="${ruUrl}">
 <link rel="icon" type="image/png" href="${img('favicon.png')}">
 <link rel="apple-touch-icon" href="${img('apple-touch-icon.png')}">
 <meta property="og:type" content="website">
+<meta property="og:url" content="${url}">
+<meta property="og:site_name" content="FIBC PACK">
 <meta property="og:title" content="${esc(t.meta.title)}">
 <meta property="og:description" content="${esc(t.meta.desc)}">
-<meta property="og:image" content="${img('logo-512.png')}">
+<meta property="og:image" content="${SITE}assets/img/logo-512.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
 <meta property="og:locale" content="${t.lang === 'ru' ? 'ru_RU' : 'kk_KZ'}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -550,6 +562,6 @@ const out = (p, s) => {
   mkdirSync(dirname(join(ROOT, p)), { recursive: true });
   writeFileSync(join(ROOT, p), s);
 };
-out('index.html', page(ru, { base: '', self: 'index.html', alt: 'kz/index.html' }));
-out('kz/index.html', page(kk, { base: '../', self: 'index.html', alt: '../index.html' }));
+out('index.html', page(ru, { base: '', self: 'index.html', alt: 'kz/index.html', path: '' }));
+out('kz/index.html', page(kk, { base: '../', self: 'index.html', alt: '../index.html', path: 'kz/' }));
 console.log('Built: index.html (RU), kz/index.html (KZ),', Object.keys(productImages).length, 'illustrations');
