@@ -95,7 +95,7 @@ function page(t, { base, self, alt, path }) {
     telephone: C.phoneTel,
     url,
     image: `${SITE}assets/img/logo-512.png`,
-    address: { '@type': 'PostalAddress', addressLocality: t.lang === 'ru' ? 'Актобе' : 'Ақтөбе', addressCountry: 'KZ' },
+    address: { '@type': 'PostalAddress', streetAddress: t.lang === 'ru' ? 'ул. Чекалина, 2Б' : 'Чекалин көшесі, 2Б', addressLocality: t.lang === 'ru' ? 'Актобе' : 'Ақтөбе', addressCountry: 'KZ' },
     sameAs: [C.ig],
   };
 
@@ -500,10 +500,15 @@ ${sprite}
         <li>${ic('phone', 'i i--lg')}<div><span>${t.contacts.phone}</span><a href="tel:${C.phoneTel}">${C.phone}</a></div></li>
         <li>${ic('wa', 'i i--lg')}<div><span>WhatsApp</span><a href="${waUrl(t.wa.general)}" target="_blank" rel="noopener">${C.phone}</a></div></li>
         <li>${ic('ig', 'i i--lg')}<div><span>Instagram</span><a href="${C.ig}" target="_blank" rel="noopener">${C.igName}</a></div></li>
-        <li>${ic('pin', 'i i--lg')}<div><span>${t.contacts.addr}</span><p>${t.contacts.cityV}, ${t.contacts.addrV}</p></div></li>
+        <li>${ic('pin', 'i i--lg')}<div><span>${t.contacts.addr}</span><p>${t.contacts.addrV}</p></div></li>
         <li>${ic('clock', 'i i--lg')}<div><span>${t.contacts.hours}</span><p>${t.contacts.hoursV}</p></div></li>
       </ul>
-      <div class="map" data-reveal>${ic('pin', 'i i--xl')}<p>${t.contacts.map}</p></div>
+      <div class="map" data-reveal>${ic('pin', 'i i--xl')}<p class="map__addr">${t.contacts.addrV}</p>
+        <div class="map__btns">
+          <a class="btn btn--navy" href="https://2gis.kz/aktobe/search/${encodeURIComponent('Чекалина 2Б')}" target="_blank" rel="noopener">${ic('pin')}<span>${t.contacts.map2gis}</span></a>
+          <a class="btn btn--ghost" href="https://yandex.kz/maps/?text=${encodeURIComponent('Актобе, улица Чекалина, 2Б')}" target="_blank" rel="noopener">${ic('pin')}<span>${t.contacts.mapYandex}</span></a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
